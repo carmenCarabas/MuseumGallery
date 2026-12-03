@@ -22,7 +22,11 @@ function ArtworkCard({ artwork }) {
         to={`/artworks/${artwork.id}`}
         sx={{ height: '100%', p: 2.5 }}
       >
-        <ArtworkImage imageId={artwork.imageId} alt={artwork.altText || title} />
+     <ArtworkImage
+          imageId={artwork.imageId}
+          preview={artwork.preview}
+          alt={artwork.altText || title}
+        />
         {/* small label under the painting, like on a museum wall */}
         <Box
           sx={{

@@ -22,12 +22,17 @@ function Layout() {
             <Typography
               variant="overline"
               component="p"
-              sx={{ color: 'gold.light', fontSize: '0.65rem', lineHeight: 1.5 }}
+              sx={{
+                display: { xs: 'none', sm: 'block' },
+                color: 'gold.light',
+                fontSize: '0.65rem',
+                lineHeight: 1.5,
+              }}
             >
               Colecția Art Institute of Chicago
             </Typography>
           </Box>
-          <Box component="nav" aria-label="Navigare principală">
+          <Box component="nav" aria-label="Navigare principală" sx={{ display: 'flex' }}>
             {links.map((link) => {
               const isActive = location.pathname === link.to
 

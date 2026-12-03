@@ -1,54 +1,57 @@
 import { useState } from 'react'
-import { Box, Typography } from '@mui/material'
-import ImageNotSupportedOutlinedIcon from '@mui/icons-material/ImageNotSupportedOutlined'
-import { getImageUrl } from '../api/artic'
+import { Button, Stack, TextField } from '@mui/material'
+import SearchIcon from '@mui/icons-material/Search'
 
-// the painting is shown inside a simple 19th-century style frame:
-// wooden border, thin gold line and a cream mat around the image
-function ArtworkImage({ imageId, alt, height = 220 }) {
-  const [failed, setFailed] = useState(false)
-  const src = getImageUrl(imageId)
-  const showImage = src && !failed
+function SearchForm({ initialQuery, onSearch }) {
+  const [query, setQuery] = useState(initialQuery)
+  const [error, setError] = useState('')
+
+  const handleChange = (e) => {
+    setQuery(e.target.value)
+    if (error) setError('')
+  }
+
+  const handleSubmit = (e) => {
+    e.preventDefault()
+    const text = query.trim()
+
+    if (text.length < 2) {
+      setError('Scrie cel puțin 2 caractere.')
+      return
+    }
+
+    onSearch(text)
+  }
 
   return (
-    <Box
-      sx={{
-        border: '10px solid #6b4a2f',
-        boxShadow: 'inset 0 0 0 2px #b08d57, 0 6px 14px rgba(51, 38, 29, 0.25)',
-        bgcolor: '#efe5d0',
-        p: 1.5,
-      }}
+    <Stack
+      component="form"
+      noValidate
+      onSubmit={handleSubmit}
+      direction={{ xs: 'column', sm: 'row' }}
+      spacing={2}
+      sx={{ alignItems: { sm: 'flex-start' } }}
     >
-      <Box
-        sx={{
-          height,
-          display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
-        }}
+      <TextField
+        label="Cuvânt-cheie"
+        placeholder="de exemplu: cat, landscape, Monet"
+        value={query}
+        onChange={handleChange}
+        error={Boolean(error)}
+        helperText={error || ' '}
+        fullWidth
+      />
+      <Button
+        type="submit"
+        variant="contained"
+        size="large"
+        startIcon={<SearchIcon />}
+        sx={{ height: 56, px: 4 }}
       >
-        {showImage ? (
-          <Box
-            component="img"
-            src={src}
-            alt={alt}
-            loading="lazy"
-            onError={() => setFailed(true)}
-            sx={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
-          />
-        ) : (
-          <Box
-            role="img"
-            aria-label="Imagine indisponibilă"
-            sx={{ textAlign: 'center', color: 'text.secondary' }}
-          >
-            <ImageNotSupportedOutlinedIcon sx={{ fontSize: 40 }} />
-            <Typography variant="body2">Imagine indisponibilă</Typography>
-          </Box>
-        )}
-      </Box>
-    </Box>
+        Caută
+      </Button>
+    </Stack>
   )
 }
 
-export default ArtworkImage
+export default SearchForm

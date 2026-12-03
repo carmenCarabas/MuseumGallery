@@ -5,7 +5,7 @@ import { getImageUrl } from '../api/artic'
 
 // the painting is shown inside a simple 19th-century style frame:
 // wooden border, thin gold line and a cream mat around the image
-function ArtworkImage({ imageId, alt, height = 220 }) {
+function ArtworkImage({ imageId, preview, alt, height = 220 }) {
   const [failed, setFailed] = useState(false)
   const src = getImageUrl(imageId)
   const showImage = src && !failed
@@ -21,13 +21,15 @@ function ArtworkImage({ imageId, alt, height = 220 }) {
     >
       <Box
         sx={{
+          position: 'relative',
           height,
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
+          overflow: 'hidden',
         }}
       >
-        {showImage ? (
+        {showImage && (
           <Box
             component="img"
             src={src}
@@ -36,7 +38,40 @@ function ArtworkImage({ imageId, alt, height = 220 }) {
             onError={() => setFailed(true)}
             sx={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
           />
-        ) : (
+        )}
+
+        {/* the full image could not be loaded: we show the blurred preview from the API */}
+        {!showImage && preview && (
+          <>
+            <Box
+              role="img"
+              aria-label={`${alt} (previzualizare)`}
+              sx={{
+                position: 'absolute',
+                inset: -20,
+                backgroundImage: `url(${preview})`,
+                backgroundSize: 'cover',
+                backgroundPosition: 'center',
+                filter: 'blur(14px)',
+              }}
+            />
+            <Typography
+              variant="caption"
+              sx={{
+                position: 'relative',
+                px: 1.5,
+                py: 0.5,
+                bgcolor: 'rgba(251, 246, 234, 0.85)',
+                color: 'text.primary',
+              }}
+            >
+              Previzualizare
+            </Typography>
+          </>
+        )}
+
+        {/* no image at all */}
+        {!showImage && !preview && (
           <Box
             role="img"
             aria-label="Imagine indisponibilă"

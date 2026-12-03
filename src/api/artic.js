@@ -1,4 +1,5 @@
-const API_URL = 'https://api.artic.edu/api/v1/artworks'
+// requests go through the proxy from vite.config.js
+const API_URL = '/artic-api/api/v1/artworks'
 // value of config.iiif_url in the API responses
 const IIIF_URL = 'https://www.artic.edu/iiif/2'
 const SEARCH_FIELDS = 'id,title,artist_display,date_display,image_id,thumbnail'
@@ -38,6 +39,8 @@ function normaliseArtwork(item) {
     description: toPlainText(item.description),
     imageId: item.image_id ?? null,
     altText: item.thumbnail?.alt_text ?? '',
+    // a tiny blurred version of the image that comes inside the API response
+    preview: item.thumbnail?.lqip ?? null,
     isPublicDomain: item.is_public_domain ?? false,
   }
 }
