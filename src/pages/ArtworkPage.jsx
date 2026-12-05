@@ -72,11 +72,11 @@ function ArtworkPage() {
     id: artwork.id,
     title: artwork.title,
     artist: artwork.artist,
+    date: artwork.date,
     imageId: artwork.imageId,
     altText: artwork.altText,
     preview: artwork.preview,
   }
-
   return (
     <>
       <Button startIcon={<ArrowBackIcon />} onClick={() => navigate(-1)} sx={{ mb: 3 }}>
