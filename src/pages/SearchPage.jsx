@@ -7,11 +7,17 @@ import {
   CircularProgress,
   Grid,
   Pagination,
+  Stack,
+  ToggleButton,
+  ToggleButtonGroup,
   Typography,
 } from '@mui/material'
+import GridViewIcon from '@mui/icons-material/GridView'
+import ViewListIcon from '@mui/icons-material/ViewList'
 import SearchForm from '../components/SearchForm'
 import ArtworkCard from '../components/ArtworkCard'
 import { useFetch } from '../hooks/useFetch'
+import { useLocalStorage } from '../hooks/useLocalStorage'
 import { searchArtworks } from '../api/artic'
 
 function SearchPage() {
@@ -19,10 +25,11 @@ function SearchPage() {
   const query = searchParams.get('q') ?? ''
   const page = Number(searchParams.get('page')) || 1
 
-  // useCallback keeps the same function until query or page change,
-  // so useFetch only makes a new request when the search really changes
+
   const fetchArtworks = useCallback(() => searchArtworks(query, page), [query, page])
   const { data, loading, error, retry } = useFetch(query ? fetchArtworks : null)
+  // 'grid' or 'list', remembered between visits
+  const [viewMode, setViewMode] = useLocalStorage('museum-view-mode', 'grid')
 
   const handleSearch = (text) => {
     setSearchParams({ q: text })
@@ -80,13 +87,35 @@ function SearchPage() {
 
       {data && data.artworks.length > 0 && (
         <>
-          <Typography variant="h2" gutterBottom>
-            Rezultate pentru „{query}”
-          </Typography>
+          <Stack
+            direction="row"
+            spacing={2}
+            sx={{ mb: 2, alignItems: 'center', justifyContent: 'space-between' }}
+          >
+            <Typography variant="h2">Rezultate pentru „{query}”</Typography>
+            <ToggleButtonGroup
+              value={viewMode}
+              exclusive
+              // value is null when the selected button is clicked again, so we keep the old one
+              onChange={(e, value) => value && setViewMode(value)}
+              aria-label="Mod de afișare"
+              size="small"
+            >
+              <ToggleButton value="grid" aria-label="Grilă">
+                <GridViewIcon />
+              </ToggleButton>
+              <ToggleButton value="list" aria-label="Listă">
+                <ViewListIcon />
+              </ToggleButton>
+            </ToggleButtonGroup>
+          </Stack>
           <Grid container spacing={3}>
             {data.artworks.map((artwork) => (
-              <Grid key={artwork.id} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
-                <ArtworkCard artwork={artwork} />
+              <Grid
+                key={artwork.id}
+                size={viewMode === 'list' ? 12 : { xs: 12, sm: 6, md: 4, lg: 3 }}
+              >
+                <ArtworkCard artwork={artwork} variant={viewMode} />
               </Grid>
             ))}
           </Grid>

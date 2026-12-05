@@ -3,8 +3,7 @@ import { Box, Typography } from '@mui/material'
 import ImageNotSupportedOutlinedIcon from '@mui/icons-material/ImageNotSupportedOutlined'
 import { getImageUrl } from '../api/artic'
 
-// the painting is shown inside a simple 19th-century style frame:
-// wooden border, thin gold line and a cream mat around the image
+
 function ArtworkImage({ imageId, preview, alt, height = 220 }) {
   const [failed, setFailed] = useState(false)
   const src = getImageUrl(imageId)
@@ -55,18 +54,21 @@ function ArtworkImage({ imageId, preview, alt, height = 220 }) {
                 filter: 'blur(14px)',
               }}
             />
-            <Typography
-              variant="caption"
-              sx={{
-                position: 'relative',
-                px: 1.5,
-                py: 0.5,
-                bgcolor: 'rgba(251, 246, 234, 0.85)',
-                color: 'text.primary',
-              }}
-            >
-              Previzualizare
-            </Typography>
+            {/* the label is hidden on the small frames from the list view */}
+            {height >= 150 && (
+              <Typography
+                variant="caption"
+                sx={{
+                  position: 'relative',
+                  px: 1.5,
+                  py: 0.5,
+                  bgcolor: 'rgba(251, 246, 234, 0.85)',
+                  color: 'text.primary',
+                }}
+              >
+                Previzualizare
+              </Typography>
+            )}
           </>
         )}
 
