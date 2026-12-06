@@ -217,8 +217,39 @@ O colecție păstrează o copie scurtă a fiecărei opere, ca pagina Colecții s
 
 ## 11. Schimbări pe parcurs
 
-_Se completează în timpul dezvoltării. Fiecare schimbare se adaugă aici, cu data și motivul; secțiunile de mai sus nu se rescriu._
+- **2 dec.** — Am ales un stil vintage (maro, crem, verde pădure, titluri în Georgia) și picturile încadrate într-o ramă simplă, ca să amintească de o galerie clasică. Planul nu fixa culorile și fontul, iar rama este o idee nouă.
+- **3 dec.** — API-ul refuză cererile făcute direct din browser de pe `localhost` („Failed to fetch”, apoi 403). Am adăugat un proxy în `vite.config.js`, prin care cererile trec prin serverul Vite.
+- **3 dec.** — Serverul de imagini al muzeului răspunde cu 403 la imaginile afișate în aplicație ([problemă cunoscută](https://github.com/art-institute-of-chicago/api-data/issues/9)). În loc de imagine, afișăm previzualizarea estompată din răspunsul API-ului (`thumbnail.lqip`). Câmpul `preview` a fost adăugat în modelul de date.
+- **4 dec.** — Pe pagina operei am adăugat butonul „Vezi imaginea la muzeu”, care deschide opera pe site-ul muzeului într-un tab nou.
+- **4 dec.** — Planul spunea că colecțiile folosesc `useReducer` și `useLocalStorage`. În cod, funcția reducer (`collectionsReducer`) este aplicată prin setter-ul din `useLocalStorage`, ca fiecare schimbare să fie salvată automat și sincronizată între taburi. Cerința „Context sau useReducer” este acoperită de context.
+- **4 dec.** — Contextul este împărțit în trei fișiere (`CollectionsContext.js`, `CollectionsProvider.jsx`, `hooks/useCollections.js`), pentru că regula de lint `only-export-components` cere ca fișierele `.jsx` să exporte doar componente.
+- **5 dec.** — Copia operei salvată într-o colecție păstrează și data (`date`), ca să apară pe pagina Colecții. Eticheta „Previzualizare” este ascunsă în ramele mici din modul listă.
 
 ## 12. Dovada finalizării
 
-_Se completează la final: capturi de ecran pe desktop și pe telefon pentru fiecare pagină și o comparație între plan și rezultatul final._
+### Capturi de ecran
+
+| Pagina | Desktop | Telefon |
+|---|---|---|
+| Căutare (grilă) | ![](screenshots/cautare-desktop.png) | ![](screenshots/cautare-telefon.png) |
+| Căutare (listă) | ![](screenshots/lista-desktop.png) | – |
+| Pagina operei | ![](screenshots/opera-desktop.png) | ![](screenshots/opera-telefon.png) |
+| Adaugă în colecție | ![](screenshots/dialog-colectie.png) | – |
+| Colecții | ![](screenshots/colectii-desktop.png) | ![](screenshots/colectii-telefon.png) |
+| Pagina „nu există” | ![](screenshots/404-desktop.png) | – |
+
+### Plan față de rezultat
+
+| Din plan | Rezultat |
+|---|---|
+| Căutare după cuvânt-cheie, cu paginare | realizat |
+| Pagina operei cu detalii | realizat |
+| Creare și ștergere colecții | realizat (ștergerea cere confirmare) |
+| Adăugare și scoatere opere din colecții | realizat |
+| Preferință grilă / listă salvată | realizat |
+| Imagine de rezervă | realizat — previzualizare estompată sau „Imagine indisponibilă” |
+| Stări de încărcare, gol și eroare | realizat |
+| Pagină „nu există” | realizat (rute necunoscute și id-uri inexistente) |
+| Imaginile operelor | înlocuite cu previzualizări, din cauza blocării de pe serverul muzeului |
+| Opțional: redenumirea colecțiilor | nerealizat |
+| Opțional: filtru domeniu public | nerealizat (pe pagina operei apare eticheta „Domeniu public”) |
